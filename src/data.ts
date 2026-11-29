@@ -20,6 +20,8 @@ export type Product = {
   modes?: string[];
   options?: { title: string; items: Option[] };
   colors?: ColorKey[];
+  /** Cómo cambia el precio según la tela (se muestra junto a cada cartilla) */
+  colorNotes?: Partial<Record<ColorKey, string>>;
   details: string[];
   notes?: string[];
   badge?: string;
@@ -125,7 +127,8 @@ const PILLOW_SIZES: Size[] = [
   { label: "Con nombre bordado", medida: "53 × 40 cm", price: 85 },
   { label: "Sin bordado", medida: "53 × 40 cm", price: 75 },
 ];
-const CON_CIERRE = "Los protectores con cierre se hacen a la medida de tu colchón.";
+const BARANDA_COLOR_NOTES = { "200": "Incluido en el precio", basicos: "Incluido en el precio", premium: "+ S/ 10" };
+const CON_CIERRE ="Los protectores con cierre se hacen a la medida de tu colchón.";
 
 /* ---------- Productos ---------- */
 
@@ -148,6 +151,11 @@ const MAIN: Product[] = [
       ],
     },
     colors: ["200", "basicos", "premium"],
+    colorNotes: {
+      "200": "Incluido en el precio",
+      basicos: "Con la Opción 2 (forro 2 caras): + S/ 25",
+      premium: "Con la Opción 3 (forro 2 caras): + S/ 35",
+    },
     details: [...PROTECTOR_DETAILS, "Forro blanco interno. Versión Plus *acolchadito*.", "Cintas de ajuste anchas y delgadas."],
     notes: ["En las opciones 2 y 3, las cintas van del color entero.", "El juego de forros adicional (con cierre) cuesta el 50 % del precio de un juego completo."],
     badge: "Más pedido",
@@ -171,6 +179,7 @@ const MAIN: Product[] = [
       ],
     },
     colors: ["200", "basicos", "premium"],
+    colorNotes: { "200": "Incluido en el precio", basicos: "Incluido en el precio", premium: "Incluido en el precio" },
     details: [...PROTECTOR_DETAILS, "Presillas para ajuste inferior.", "Cintas de ajuste anchas y delgadas.", "Forro blanco interno. Versión Plus *acolchadito*."],
     notes: ["Las opciones 1, 2 y 3 valen el mismo precio del personalizado.", "La almohada decorativa no está incluida: S/ 50."],
     badge: "Personalizado",
@@ -186,6 +195,7 @@ const MAIN: Product[] = [
     sizes: PROTECTOR_SIZES([249, 279, 329, 329, 429]),
     options: { title: "Paneles", items: [{ label: "Paneles delgados" }, { label: "Paneles gruesos" }] },
     colors: ["200", "basicos", "premium"],
+    colorNotes: { "200": "Incluido en el precio", basicos: "Consúltanos el precio por WhatsApp", premium: "Consúltanos el precio por WhatsApp" },
     details: ["32 cm de alto.", "Color entero con bobos.", "Algodón nacional Perú Pima de 200 hilos."],
     notes: ["Lateral con trenza (terciopelo): cotización por mensaje, varía según la medida."],
     catalogPage: 12,
@@ -204,6 +214,7 @@ const MAIN: Product[] = [
     ],
     options: { title: "Tela", items: [{ label: "Color entero o estampado básico" }, { label: "Estampado premium 240 hilos", extra: 10 }] },
     colors: ["200", "basicos", "premium"],
+    colorNotes: BARANDA_COLOR_NOTES,
     details: [
       "Material: algodón de 200 hilos con acolchado interno de espuma.",
       "Cierre: velcro para sujetarlo a la baranda superior, entre sus ranuras.",
@@ -228,6 +239,7 @@ const MAIN: Product[] = [
     ],
     options: { title: "Tela", items: [{ label: "Color entero o estampado básico" }, { label: "Estampado premium 240 hilos", extra: 10 }] },
     colors: ["200", "basicos", "premium"],
+    colorNotes: BARANDA_COLOR_NOTES,
     details: [
       "Material: algodón de 200 hilos con acolchado interno de espuma.",
       "Cierre: velcro para sujetarlo a la baranda superior, entre sus ranuras.",
@@ -256,7 +268,7 @@ const MAIN: Product[] = [
     category: "sabanas",
     name: "Sábanas estampado premium 240 hilos",
     short: "Algodón pima de 240 hilos: suavidad y confort para acompañar tus noches.",
-    images: [img("sabanas-240"), img("premium-4"), img("premium-5"), img("premium-8"), img("premium-9")],
+    images: [img("sabanas-240"), img("premium-3"), img("premium-2"), img("premium-7"), img("premium-6")],
     sizeTitle: "Medida",
     sizes: bedSizes([108, 118, 130, 197, 197, 210, 225, 237]),
     colors: ["premium"],
@@ -293,7 +305,8 @@ const MAIN: Product[] = [
     category: "protectores-de-colchon",
     name: "Protector de colchón acolchado (no impermeable)",
     short: "Tela de algodón suave, fresca y agradable al tacto, con un diseño acolchado para una superficie cómoda.",
-    images: [img("colchon-acolchado-1"), img("colchon-acolchado-2")],
+    // colchon-acolchado-2 era la misma foto genérica de esquina del impermeable clásico
+    images: [img("colchon-acolchado-1")],
     sizeTitle: "Medida",
     modes: ["Con elástico 360°", "Con cierre"],
     sizes: bedSizes(pair([77, 83, 89, 99, 99, 109, 117, 120], [82, 89, 95, 107, 107, 122, 134, 138])),
@@ -327,7 +340,9 @@ const MAIN: Product[] = [
     category: "protectores-de-colchon",
     name: "Protector impermeable de bambú premium",
     short: "Capa de fibra de bambú suave y transpirable que mantiene una temperatura óptima durante el descanso.",
-    images: [img("colchon-bambu")],
+    // El catálogo repite la foto del clásico y las otras son capturas de otras tiendas:
+    // sin foto propia hasta que Lilo mande una (la web muestra «Foto del producto muy pronto»)
+    images: [],
     sizeTitle: "Medida",
     modes: ["Con elástico 360°", "Con cierre"],
     sizes: bedSizes(pair([94, 103, 106, 128, 128, 149, 164, 173], [99, 108, 115, 142, 142, 165, 179, 198])),
@@ -348,7 +363,7 @@ const MAIN: Product[] = [
     sizes: PILLOW_SIZES,
     colors: ["200"],
     details: PILLOW_INCLUDES,
-    badge: "Con su nombre",
+    badge: "Nombre bordado",
     catalogPage: 33,
   },
   {
@@ -500,11 +515,21 @@ export const BEST_SELLERS = [
 
 /* ---------- Cartillas de colores ---------- */
 
-export const COLOR_CHARTS: { key: ColorKey; title: string; subtitle: string; images: { src: string; label: string }[] }[] = [
+export type ColorChart = {
+  key: ColorKey;
+  title: string;
+  subtitle: string;
+  /** Para qué productos se usa esta tela */
+  uso: string;
+  images: { src: string; label: string }[];
+};
+
+export const COLOR_CHARTS: ColorChart[] = [
   {
     key: "200",
     title: "Color entero 200 hilos",
     subtitle: "Algodón nacional Perú Pima de 200 hilos · colores pastel y colores vivos",
+    uso: "Protectores de cuna y de baranda, sábanas 200 hilos y almohadas",
     images: [
       { src: img("cartilla-200-pastel"), label: "Colores pastel" },
       { src: img("cartilla-200-vivos"), label: "Colores vivos" },
@@ -514,6 +539,7 @@ export const COLOR_CHARTS: { key: ColorKey; title: string; subtitle: string; ima
     key: "basicos",
     title: "Estampados básicos 200 hilos",
     subtitle: "Algodón nacional Perú Pima de 200 hilos · estrellas y zigzag",
+    uso: "Protectores de cuna y de baranda",
     images: [
       { src: img("cartilla-basico-estrellas"), label: "Estrellas" },
       { src: img("cartilla-basico-zigzag"), label: "Zigzag (rosa, celeste, plomo)" },
@@ -523,18 +549,25 @@ export const COLOR_CHARTS: { key: ColorKey; title: string; subtitle: string; ima
     key: "premium",
     title: "Estampados premium 240 hilos",
     subtitle: "100 % algodón pima de 240 hilos",
-    images: Array.from({ length: 10 }, (_, i) => ({ src: img(`premium-${i + 1}`), label: `Estampado ${i + 1}` })),
+    uso: "Protectores de cuna y de baranda (estampados 1 al 9) y sábanas 240 hilos (1 al 10)",
+    // Numeración igual a la del catálogo (págs. 18 y 23); el 10 solo sale en la cartilla de sábanas
+    images: Array.from({ length: 10 }, (_, i) => ({
+      src: img(`premium-${i + 1}`),
+      label: i === 9 ? "Estampado 10 · solo sábanas" : `Estampado ${i + 1}`,
+    })),
   },
   {
     key: "300",
     title: "Color entero 300 hilos",
     subtitle: "100 % algodón pima de 300 hilos · blanco, plomo, perla y beige",
+    uso: "Solo sábanas 300 hilos",
     images: [{ src: img("cartilla-300"), label: "Blanco, plomo, perla, beige" }],
   },
   {
     key: "400",
     title: "Color entero 400 hilos",
     subtitle: "100 % algodón pima de 400 hilos · rosa francia, beige, crema, blanco, plomo y zircón",
+    uso: "Solo sábanas 400 hilos",
     images: [
       { src: img("cartilla-400"), label: "Rosa francia, beige, crema, blanco, plomo, zircón" },
       { src: img("sabanas-400-tonos"), label: "Tonos 400 hilos" },

@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { STORE, waOrder } from "@/config";
 import { COLOR_CHARTS, getCategory, getProduct, priceOf, productsIn, soles, type Product as P } from "@/data";
-import { Breadcrumb, ProductCard, RefBadge, useTitle } from "@/components/ui";
+import { Breadcrumb, ProductCard, RefBadge, SinFoto, useTitle } from "@/components/ui";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import NotFound from "./NotFound";
 
@@ -40,8 +40,14 @@ const Gallery = ({ p, active }: { p: P; active?: string }) => {
           backgroundBlendMode: "multiply",
         }}
       >
-        <img src={main} alt={p.name} className="absolute inset-3 md:inset-5 w-[calc(100%-1.5rem)] md:w-[calc(100%-2.5rem)] h-[calc(100%-1.5rem)] md:h-[calc(100%-2.5rem)] object-contain mix-blend-multiply" />
-        <RefBadge src={main} className="right-3 bottom-3 text-[11px]" />
+        {main ? (
+          <>
+            <img src={main} alt={p.name} className="absolute inset-3 md:inset-5 w-[calc(100%-1.5rem)] md:w-[calc(100%-2.5rem)] h-[calc(100%-1.5rem)] md:h-[calc(100%-2.5rem)] object-contain mix-blend-multiply" />
+            <RefBadge src={main} className="right-3 bottom-3 text-[11px]" />
+          </>
+        ) : (
+          <SinFoto name={p.name} />
+        )}
       </div>
       {p.images.length > 1 && (
         <div className="mt-2 grid grid-cols-5 md:grid-cols-6 gap-2">
@@ -192,6 +198,7 @@ const ProductView = ({ p }: { p: P }) => {
                 {charts.map((c) => (
                   <div key={c.key} className="mb-4">
                     <p className="text-ink">{c.title}</p>
+                    {p.colorNotes?.[c.key] && <p className="text-[13px]">{p.colorNotes[c.key]}</p>}
                     <div className="mt-2 grid grid-cols-4 gap-1.5">
                       {c.images.slice(0, 8).map((im) => (
                         <img key={im.src} src={im.src} alt={im.label} title={im.label} loading="lazy" className="aspect-square object-cover bg-white" />
@@ -199,7 +206,7 @@ const ProductView = ({ p }: { p: P }) => {
                     </div>
                   </div>
                 ))}
-                <Link to="/colores" className="underline underline-offset-4 text-ink">Ver cartillas completas</Link>
+                <Link to={`/colores?para=${p.slug}`} className="underline underline-offset-4 text-ink">Ver las telas de este producto</Link>
               </Accordion>
             )}
             {p.category === "protectores-de-cuna" && (

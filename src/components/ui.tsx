@@ -52,11 +52,21 @@ export const RefBadge = ({ src, className = "" }: { src?: string; className?: st
     </span>
   ) : null;
 
+/** Producto todavía sin foto propia: mejor un aviso que repetir la foto de otro producto */
+export const SinFoto = ({ name }: { name?: string }) => (
+  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center bg-[#f3ece2]">
+    <img src="/logo-lilo.png" alt="" aria-hidden className={`${name ? "w-24" : "w-16"} opacity-60`} />
+    {name && <p className="font-serif text-[20px] leading-[1.15] text-ink">{name}</p>}
+    <p className="text-[11px] uppercase tracking-[0.12em] text-ink-soft">{name ? "Foto del producto muy pronto" : "Foto muy pronto"}</p>
+  </div>
+);
+
 /** Tarjeta de producto: lleva a su ficha */
 export const ProductCard = ({ p, className = "" }: { p: Product; className?: string }) => (
   <Link to={`/producto/${p.slug}`} className={`group block ${className}`}>
     <div className="relative aspect-[4/5] bg-card overflow-hidden">
-      <img src={p.images[0]} alt={p.name} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${p.images[1] ? "group-hover:opacity-0" : ""}`} />
+      {!p.images[0] && <SinFoto />}
+      {p.images[0] && <img src={p.images[0]} alt={p.name} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${p.images[1] ? "group-hover:opacity-0" : ""}`} />}
       <RefBadge src={p.images[0]} className={`transition-opacity duration-500 ${p.images[1] ? "group-hover:opacity-0" : ""}`} />
       {p.images[1] && (
         <>

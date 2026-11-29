@@ -13,11 +13,11 @@ const Hero = () => (
         <p className="text-[13px] uppercase tracking-[0.25em] text-cocoa">Nuevo catálogo 2026</p>
         <h1 className="mt-4 font-serif font-light text-[52px] leading-[0.95] md:text-[84px] md:leading-[0.9]">Accesorios personalizados para tu bebé.</h1>
         <p className="mt-6 text-[17px] leading-[1.5] text-ink-soft max-w-[440px]">
-          Protectores de cuna, sábanas, almohadas con su nombre y más, hechos a mano en nuestro taller con algodón Perú Pima.
+          Protectores de cuna, sábanas, almohadas con su nombre bordado y más, hechos a mano en nuestro taller con algodón Perú Pima.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/categoria/protectores-de-cuna" className={btnDark}>Ver protectores de cuna</Link>
-          <Link to="/categoria/almohadas-personalizadas" className={`${btnLight} bg-white`}>Almohadas con su nombre</Link>
+          <Link to="/categoria/almohadas-personalizadas" className={`${btnLight} bg-white`}>Almohadas con nombre bordado</Link>
         </div>
       </div>
       <div className="grid grid-cols-[1.1fr_1fr] gap-2 md:gap-3 max-w-[720px] lg:ml-auto w-full">
@@ -147,7 +147,7 @@ const Colores = () => (
         <Link to="/colores" className={`${btnDark} mt-7`}>Ver todas las cartillas</Link>
       </div>
       <div className="grid grid-cols-3 gap-2">
-        {[COLOR_CHARTS[0].images[0], COLOR_CHARTS[0].images[1], COLOR_CHARTS[1].images[0], COLOR_CHARTS[2].images[8], COLOR_CHARTS[2].images[3], COLOR_CHARTS[2].images[7]].map((im) => (
+        {[COLOR_CHARTS[0].images[0], COLOR_CHARTS[0].images[1], COLOR_CHARTS[1].images[0], COLOR_CHARTS[2].images[5], COLOR_CHARTS[2].images[2], COLOR_CHARTS[2].images[6]].map((im) => (
           <Link key={im.src} to="/colores" className="aspect-square bg-white overflow-hidden flex items-center justify-center">
             <img src={im.src} alt={im.label} loading="lazy" className="max-w-full max-h-full object-contain" />
           </Link>
