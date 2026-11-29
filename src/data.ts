@@ -578,7 +578,7 @@ export const COLOR_CHARTS: ColorChart[] = [
 export const TRABAJOS = [1, 2, 3, 4, 5, 6].map((n) => img(`trabajo-${n}`));
 
 export const IMG = {
-  lilito: img("bebe-vestido"),
+  lilito: img("lilito"), // foto real del catálogo (28-nov: vuelve en lugar de bebe-vestido, la versión Gemini)
   guia: img("guia-medidas"),
 };
 
