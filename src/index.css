@@ -4,7 +4,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     text-size-adjust: 100%;
   }
@@ -131,6 +130,11 @@
   50% { transform: translateY(-8px); }
 }
 
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -161,6 +165,9 @@
   .animate-fade-in {
     animation: fade-in 0.5s ease both;
   }
+  .animate-page-in {
+    animation: page-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
   .animate-slide-down {
     animation: slide-down 0.3s ease both;
   }
@@ -181,5 +188,28 @@
   }
   .ticker-item:first-child {
     opacity: 1 !important;
+  }
+}
+
+/* ==========================================================
+   Windows con escala al 125% o 150%: que la web se vea igual que al 100%.
+   Windows agranda todo (1920×1080 al 125% → el navegador ve 1536×~730).
+   Esta web usa medidas en px (no rem), así que en vez de bajar la letra base
+   se usa `zoom` en <html>: reduce TODO (textos, espacios, imágenes, alturas)
+   en la misma proporción y se ve exactamente como a 100%.
+   Solo en escritorio: al 100%, en celulares y en tablets no cambia nada.
+   ========================================================== */
+
+/* ---------- Escala 125% ---------- */
+@media (min-width: 1200px) and (min-resolution: 1.2dppx) and (max-resolution: 1.3dppx) and (hover: hover) and (pointer: fine) {
+  html {
+    zoom: 0.8;
+  }
+}
+
+/* ---------- Escala 150% ---------- */
+@media (min-width: 1100px) and (min-resolution: 1.45dppx) and (max-resolution: 1.55dppx) and (hover: hover) and (pointer: fine) {
+  html {
+    zoom: 0.6667;
   }
 }

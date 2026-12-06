@@ -1,7 +1,7 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AnnouncementBar, Header } from "@/components/Header";
 import { Footer, WhatsAppFloat } from "@/components/Footer";
-import { ScrollToTop } from "@/components/ui";
+import { ScrollProgress, ScrollToTop } from "@/components/ui";
 import Home from "@/pages/Home";
 import Category from "@/pages/Category";
 import Product from "@/pages/Product";
@@ -9,12 +9,23 @@ import Colors from "@/pages/Colors";
 import Guide from "@/pages/Guide";
 import NotFound from "@/pages/NotFound";
 
+/* Cada página entra con un fundido suave */
+const Main = ({ children }: { children: React.ReactNode }) => {
+  const { pathname } = useLocation();
+  return (
+    <main key={pathname} className="animate-page-in">
+      {children}
+    </main>
+  );
+};
+
 const App = () => (
   <BrowserRouter>
     <ScrollToTop />
     <AnnouncementBar />
     <Header />
-    <main>
+    <ScrollProgress />
+    <Main>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/categoria/:slug" element={<Category />} />
@@ -23,7 +34,7 @@ const App = () => (
         <Route path="/guia-de-medidas" element={<Guide />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </main>
+    </Main>
     <Footer />
     <WhatsAppFloat />
   </BrowserRouter>

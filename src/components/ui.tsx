@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { esReferencial, minPrice, soles, type Product } from "@/data";
 import { useSeo } from "@/seo";
+import { scrollToTop } from "@/smooth";
 
 const btnBase =
   "inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-[14px] font-medium tracking-[0.01em] whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]";
@@ -51,12 +52,41 @@ export const useReveal = () => {
   }, [pathname]);
 };
 
+/** Barra fina arriba que muestra cuánto de la página se ha recorrido */
+export const ScrollProgress = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (ref.current) ref.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <div aria-hidden className="fixed inset-x-0 top-0 z-[70] h-[3px] pointer-events-none">
+      <div ref={ref} className="h-full origin-left bg-gradient-to-r from-[#e3a6b0] via-[#c98f7a] to-cocoa" style={{ transform: "scaleX(0)" }} />
+    </div>
+  );
+};
+
 /** Al cambiar de página, volver arriba */
 export const ScrollToTop = () => {
   const { pathname } = useLocation();
   // Con llaves: en Chrome/Edge recientes scrollTo devuelve una Promise y React la tomaría como limpieza
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    scrollToTop();
   }, [pathname]);
   useReveal();
   return null;

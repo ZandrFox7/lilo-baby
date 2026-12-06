@@ -5,6 +5,7 @@ import { STORE, waLink } from "@/config";
 import { CATEGORIES, productsIn } from "@/data";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { InstagramIcon, TikTokIcon } from "./SocialIcons";
+import { lockScroll } from "@/smooth";
 
 const PEDIDO = waLink("¡Hola Lilo Baby! 🤍 Quiero hacer un pedido.");
 const linkPill = (active: boolean) =>
@@ -97,7 +98,7 @@ export const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    lockScroll(open);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -106,7 +107,7 @@ export const Header = () => {
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      lockScroll(false);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -197,7 +198,7 @@ export const Header = () => {
                 <X size={20} strokeWidth={1.5} />
               </button>
             </div>
-            <nav aria-label="Menú móvil" className="flex-1 overflow-y-auto overscroll-contain px-4 py-5">
+            <nav aria-label="Menú móvil" data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain px-4 py-5">
               <p className="px-1 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-soft">Tienda</p>
               <ul className="mt-3 grid grid-cols-2 gap-2">
                 {CATEGORIES.map((c) => (

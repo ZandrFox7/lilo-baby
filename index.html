@@ -67,8 +67,28 @@
         ]
       }
     </script>
+    <!-- Estilos del loader inicial: van en línea para que se vea antes de que cargue la web -->
+    <style>
+      #loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 30% 20%,#f9e6ea 0,transparent 45%),radial-gradient(circle at 75% 80%,#e6efe0 0,transparent 45%),#fbf8f4;transition:opacity .6s ease,visibility .6s ease}
+      #loader.oculto{opacity:0;visibility:hidden}
+      #loader .logo{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 20px 50px -20px rgba(141,94,63,.45);animation:lb-latido 1.6s ease-in-out infinite}
+      #loader .logo img{width:92px;height:auto}
+      #loader .logo::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid transparent;border-top-color:#e3a6b0;border-right-color:#8d5e3f;animation:lb-gira 1.1s linear infinite}
+      #loader .barra{width:150px;height:3px;border-radius:9px;background:rgba(53,51,49,.08);overflow:hidden}
+      #loader .barra span{display:block;width:40%;height:100%;border-radius:9px;background:linear-gradient(90deg,#e3a6b0,#8d5e3f);animation:lb-barra 1.2s ease-in-out infinite}
+      #loader p{margin:0;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#8d5e3f}
+      @keyframes lb-gira{to{transform:rotate(360deg)}}
+      @keyframes lb-latido{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+      @keyframes lb-barra{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+      @media (prefers-reduced-motion:reduce){#loader *,#loader *::before{animation:none!important}}
+    </style>
   </head>
   <body>
+    <div id="loader" role="status" aria-label="Cargando Lilo Baby">
+      <div class="logo"><img src="/logo-lilo.png" alt="" width="92" height="46" /></div>
+      <div class="barra"><span></span></div>
+      <p>Hecho a mano con amor</p>
+    </div>
     <noscript>Lilo Baby · Accesorios personalizados para tu bebé, hechos a mano en Perú. Pedidos por WhatsApp al 956 217 483.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
