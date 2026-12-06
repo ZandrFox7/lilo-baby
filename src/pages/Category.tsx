@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { CATEGORIES, getCategory, productsIn } from "@/data";
-import { Breadcrumb, gridCols, PastelHeader, ProductCard, useTitle } from "@/components/ui";
+import { CATEGORIES, getCategory, minPrice, productsIn } from "@/data";
+import { absUrl, breadcrumbLd, useSeo } from "@/seo";
+import { Breadcrumb, chip, gridCols, PastelHeader, ProductCard } from "@/components/ui";
 import NotFound from "./NotFound";
 
 const PASTELES = ["bg-[#f5dde2]", "bg-[#e2ecdb]", "bg-[#dfe9f4]", "bg-[#f6ead7]"];
@@ -10,10 +11,26 @@ const Category = () => {
   const { slug } = useParams();
   const cat = getCategory(slug);
   const [filtro, setFiltro] = useState<"todos" | "nino" | "nina">("todos");
-  useTitle(cat?.name ?? "");
+  const todos = cat ? productsIn(cat.slug) : [];
+  useSeo({
+    title: cat ? `${cat.name} hechos a mano` : "Página no encontrada",
+    noindex: !cat,
+    description: cat ? `${cat.description} Desde S/ ${Math.min(...todos.map(minPrice))}. Pedidos por WhatsApp y envíos a todo el Perú.` : undefined,
+    image: cat?.image,
+    path: cat ? `/categoria/${cat.slug}` : undefined,
+    jsonLd: cat && [
+      breadcrumbLd([{ label: "Inicio", to: "/" }, { label: cat.name, to: `/categoria/${cat.slug}` }]),
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: cat.name,
+        itemListElement: todos.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absUrl(`/producto/${p.slug}`), name: p.name })),
+      },
+    ],
+  });
   if (!cat) return <NotFound />;
 
-  let items = productsIn(cat.slug);
+  let items = todos;
   const esConjuntos = cat.slug === "conjuntos";
   if (esConjuntos && filtro !== "todos") items = items.filter((p) => p.name.startsWith(filtro === "nina" ? "Conjunto niña" : "Conjunto niño"));
 
@@ -26,7 +43,7 @@ const Category = () => {
         breadcrumb={<Breadcrumb items={[{ label: "Inicio", to: "/" }, { label: cat.name }]} />}
       >
         {esConjuntos && (
-          <div className="mt-6 flex gap-2 text-[14px]" role="tablist">
+          <div className="mt-6 flex flex-wrap gap-2 text-[14px]" role="tablist">
             {(
               [
                 ["todos", "Todos"],
@@ -39,7 +56,7 @@ const Category = () => {
                 role="tab"
                 aria-selected={filtro === k}
                 onClick={() => setFiltro(k)}
-                className={`h-10 px-5 rounded-full border ${filtro === k ? "border-ink bg-ink text-white" : "border-black/15 bg-white/70 hover:border-ink"}`}
+                className={chip(filtro === k)}
               >
                 {label}
               </button>
@@ -48,27 +65,27 @@ const Category = () => {
         )}
       </PastelHeader>
 
-      <div className="px-5 md:px-10 lg:px-16 pt-10 md:pt-14 pb-24">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 pt-10 md:pt-14 pb-24">
         <p className="text-[13px] text-ink-soft mb-5">
           {items.length} {items.length === 1 ? "producto" : "productos"}
         </p>
-        <div className={`grid ${gridCols(items.length)} gap-x-3 gap-y-10`}>
+        <div className={`grid ${gridCols(items.length)} gap-x-3 md:gap-x-5 gap-y-10 md:gap-y-12`}>
           {items.map((p) => (
             <ProductCard key={p.slug} p={p} />
           ))}
         </div>
 
-        <div className="mt-20 rounded-[28px] bg-[#fbf7f2] px-6 md:px-10 py-8">
-          <p className="text-[14px] text-ink-soft mb-4">Otras categorías</p>
+        <div className="mt-20 rounded-[28px] bg-[#fbf7f2] px-5 md:px-10 py-8">
+          <h2 className="font-serif text-[26px] mb-4">Otras categorías</h2>
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.filter((c) => c.slug !== cat.slug).map((c, i) => (
               <Link
                 key={c.slug}
                 to={`/categoria/${c.slug}`}
-                className={`${PASTELES[i % PASTELES.length]} rounded-full pl-1.5 pr-5 py-1.5 inline-flex items-center gap-3 hover:brightness-95 transition`}
+                className={`${PASTELES[i % PASTELES.length]} group rounded-full pl-1.5 pr-5 py-1.5 inline-flex items-center gap-3 ring-1 ring-black/[0.04] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgba(53,51,49,0.5)]`}
               >
-                <img src={c.image} alt="" aria-hidden className="w-10 h-10 rounded-full object-cover bg-white" />
-                <span className="font-serif text-[19px]">{c.name}</span>
+                <img src={c.image} alt="" aria-hidden loading="lazy" className="w-10 h-10 rounded-full object-cover bg-white transition-transform duration-500 group-hover:scale-110" />
+                <span className="font-serif text-[18px] md:text-[19px] leading-[1.2]">{c.name}</span>
               </Link>
             ))}
           </div>

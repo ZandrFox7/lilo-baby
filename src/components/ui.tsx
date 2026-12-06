@@ -1,11 +1,55 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { esReferencial, minPrice, soles, type Product } from "@/data";
+import { useSeo } from "@/seo";
 
-export const btnDark = "inline-flex items-center justify-center h-11 px-5 bg-ink text-white text-[14px] hover:bg-black transition-colors";
-export const btnLight = "inline-flex items-center justify-center h-11 px-5 bg-sand text-ink text-[14px] hover:bg-card transition-colors";
-export const linkUnder = "text-[14px] underline underline-offset-[6px] decoration-1 hover:no-underline";
+const btnBase =
+  "inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-[14px] font-medium tracking-[0.01em] whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]";
+export const btnDark = `${btnBase} bg-ink text-white shadow-[0_6px_18px_-8px_rgba(53,51,49,0.6)] hover:bg-cocoa hover:shadow-[0_12px_24px_-10px_rgba(141,94,63,0.7)]`;
+export const btnLight = `${btnBase} bg-white text-ink ring-1 ring-black/10 hover:ring-ink/40 hover:shadow-[0_10px_24px_-12px_rgba(53,51,49,0.35)]`;
+export const btnWhatsApp = `${btnBase} bg-[#25D366] text-white shadow-[0_8px_20px_-10px_rgba(37,211,102,0.9)] hover:bg-[#1ebe5b] hover:shadow-[0_14px_28px_-12px_rgba(37,211,102,0.9)]`;
+export const btnGhost = `${btnBase} text-white ring-1 ring-white/35 hover:bg-white hover:text-ink hover:ring-white`;
+/** Enlace de texto sin subrayado: flecha que se desliza al pasar el mouse */
+export const linkUnder = "link-arrow";
+export const LinkArrow = ({ children }: { children: React.ReactNode }) => (
+  <>
+    {children}
+    <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
+  </>
+);
+/** Chip/píldora para filtros y anclas */
+export const chip = (active = false) =>
+  `h-10 px-5 rounded-full inline-flex items-center border text-[14px] transition-all duration-300 ${
+    active ? "border-ink bg-ink text-white shadow-sm" : "border-black/10 bg-white/80 hover:border-ink/50 hover:bg-white hover:-translate-y-0.5 hover:shadow-sm"
+  }`;
+
+/** Revela con un fundido los elementos .reveal cuando entran en pantalla (también los que aparecen al navegar) */
+export const useReveal = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js-reveal");
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+    );
+    const scan = () => document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => io.observe(el));
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.getElementById("root")!, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, [pathname]);
+};
 
 /** Al cambiar de página, volver arriba */
 export const ScrollToTop = () => {
@@ -14,6 +58,7 @@ export const ScrollToTop = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
+  useReveal();
   return null;
 };
 
@@ -31,7 +76,7 @@ export const useCarousel = () => {
 
 // Flechas sobre círculo beige (color sand de la web) para que se vean bien
 const arrowBtn =
-  "w-10 h-10 rounded-full bg-[#e9e1d6] text-ink flex items-center justify-center hover:bg-[#ddd2c3] transition-colors disabled:opacity-40 disabled:hover:bg-[#e9e1d6]";
+  "w-11 h-11 rounded-full bg-white text-ink ring-1 ring-black/10 flex items-center justify-center transition-all duration-300 hover:bg-ink hover:text-white hover:ring-ink hover:shadow-md disabled:opacity-30 disabled:pointer-events-none";
 
 export const Arrows = ({ c }: { c: ReturnType<typeof useCarousel> }) => (
   <div className="hidden md:flex items-center gap-2">
@@ -47,7 +92,7 @@ export const Arrows = ({ c }: { c: ReturnType<typeof useCarousel> }) => (
 /** Etiqueta «Foto referencial» en la esquina, solo si el catálogo marca así esa foto */
 export const RefBadge = ({ src, className = "" }: { src?: string; className?: string }) =>
   esReferencial(src) ? (
-    <span className={`absolute right-2 bottom-2 z-10 bg-white/85 px-1.5 py-0.5 text-[10px] leading-none tracking-wide text-ink-soft pointer-events-none ${className}`}>
+    <span className={`absolute right-2 bottom-2 z-10 rounded-full bg-white/85 backdrop-blur px-2 py-1 text-[10px] leading-none tracking-wide text-ink-soft pointer-events-none ${className}`}>
       Foto referencial
     </span>
   ) : null;
@@ -64,20 +109,26 @@ export const SinFoto = ({ name }: { name?: string }) => (
 /** Tarjeta de producto: lleva a su ficha */
 export const ProductCard = ({ p, className = "" }: { p: Product; className?: string }) => (
   <Link to={`/producto/${p.slug}`} className={`group block ${className}`}>
-    <div className="relative aspect-[4/5] bg-card overflow-hidden">
+    <div className="relative aspect-[4/5] bg-card overflow-hidden rounded-2xl ring-1 ring-black/[0.04] transition-all duration-500 group-hover:shadow-[0_18px_40px_-18px_rgba(53,51,49,0.45)]">
       {!p.images[0] && <SinFoto />}
-      {p.images[0] && <img src={p.images[0]} alt={p.name} loading="lazy" className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${p.images[1] ? "group-hover:opacity-0" : ""}`} />}
+      {p.images[0] && <img src={p.images[0]} alt={p.name} loading="lazy" decoding="async" className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-[1.04] ${p.images[1] ? "group-hover:opacity-0" : ""}`} />}
       <RefBadge src={p.images[0]} className={`transition-opacity duration-500 ${p.images[1] ? "group-hover:opacity-0" : ""}`} />
       {p.images[1] && (
         <>
-          <img src={p.images[1]} alt="" aria-hidden loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          <img src={p.images[1]} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-[1.04]" />
           <RefBadge src={p.images[1]} className="opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </>
       )}
-      {p.badge && <span className="absolute top-2 left-2 bg-white/90 px-1.5 text-[11px] uppercase tracking-wide text-ink-soft">{p.badge}</span>}
+      {p.badge && <span className="absolute top-2.5 left-2.5 max-w-[calc(100%-1.25rem)] truncate rounded-full bg-white/90 backdrop-blur px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.12em] text-cocoa shadow-sm">{p.badge}</span>}
+      <span className="absolute inset-x-2.5 bottom-2.5 hidden md:flex items-center justify-center h-10 rounded-full bg-white/95 backdrop-blur text-[13px] font-medium text-ink shadow-sm opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+        Ver detalles
+      </span>
     </div>
-    <h3 className="mt-2.5 font-serif font-medium text-[18px] leading-[1.15] group-hover:underline underline-offset-4">{p.name}</h3>
-    <p className="mt-1 text-[14px]">{p.sizes.length > 1 ? `Desde ${soles(minPrice(p))}` : soles(minPrice(p))}</p>
+    <h3 className="mt-3 font-serif font-medium text-[18px] md:text-[19px] leading-[1.15] transition-colors duration-300 group-hover:text-cocoa">{p.name}</h3>
+    <p className="mt-1 text-[14px] text-ink-soft">
+      {p.sizes.length > 1 && <span>Desde </span>}
+      <span className="font-medium text-ink">{soles(minPrice(p))}</span>
+    </p>
   </Link>
 );
 
@@ -110,19 +161,19 @@ export const PastelHeader = ({
       </defs>
       <rect width="100%" height="100%" fill="url(#puntos-pastel)" />
     </svg>
-    <div className="relative grid md:grid-cols-[1fr_auto] gap-8 items-center px-5 md:px-10 lg:px-16 pt-8 pb-14 md:pb-16">
+    <div className="relative max-w-[1440px] mx-auto grid md:grid-cols-[1fr_auto] gap-8 items-center px-5 md:px-10 lg:px-16 pt-6 md:pt-8 pb-14 md:pb-16">
       <div className="max-w-[680px]">
         {breadcrumb}
-        <h1 className="mt-6 md:mt-10 font-serif font-light text-[44px] md:text-[64px] leading-[0.95]">{title}</h1>
+        <h1 className="mt-6 md:mt-10 font-serif font-light text-[clamp(2.4rem,7vw,4rem)] leading-[0.98] break-words">{title}</h1>
         {description && <p className="mt-4 text-[16px] md:text-[18px] leading-[1.45] text-ink-soft">{description}</p>}
         {children}
       </div>
       {image && (
         <div className="hidden md:block relative w-[240px] lg:w-[300px] mr-2 lg:mr-10">
           <span aria-hidden className="absolute -inset-3 rounded-t-full border border-[#e3c6cc]" />
-          <div className="relative aspect-[3/4] rounded-t-full overflow-hidden bg-white shadow-[0_10px_30px_rgba(141,94,63,0.12)]">
+          <div className="relative aspect-[3/4] rounded-t-full overflow-hidden bg-white shadow-[0_20px_50px_-20px_rgba(141,94,63,0.35)]">
             <RefBadge src={image} />
-            <img src={image} alt="" aria-hidden className="w-full h-full object-cover" />
+            <img src={image} alt="" aria-hidden className="w-full h-full object-cover animate-fade-in" />
           </div>
         </div>
       )}
@@ -135,11 +186,11 @@ export const gridCols = (n: number) =>
   n <= 2 ? "grid-cols-2 max-w-[900px]" : n === 3 ? "grid-cols-2 md:grid-cols-3" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4";
 
 export const Breadcrumb =({ items }: { items: { label: string; to?: string }[] }) => (
-  <nav aria-label="Ruta" className="text-[13px] text-ink-soft">
+  <nav aria-label="Ruta" className="text-[13px] leading-[1.6] text-ink-soft">
     {items.map((it, i) => (
       <span key={it.label}>
         {i > 0 && <span className="mx-1.5">/</span>}
-        {it.to ? <Link to={it.to} className="hover:text-ink hover:underline underline-offset-4">{it.label}</Link> : <span className="text-ink">{it.label}</span>}
+        {it.to ? <Link to={it.to} className="hover:text-cocoa">{it.label}</Link> : <span className="text-ink" aria-current="page">{it.label}</span>}
       </span>
     ))}
   </nav>
@@ -147,7 +198,5 @@ export const Breadcrumb =({ items }: { items: { label: string; to?: string }[] }
 
 /** Título de pestaña por página */
 export const useTitle = (title: string) => {
-  useEffect(() => {
-    document.title = title ? `${title} · Lilo Baby` : "Lilo Baby · Accesorios personalizados para tu bebé";
-  }, [title]);
+  useSeo({ title, noindex: title === "Página no encontrada" });
 };

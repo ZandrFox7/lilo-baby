@@ -5,16 +5,149 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
   }
   body {
     @apply bg-white font-sans text-ink antialiased;
     font-size: 16px;
     line-height: 1.8;
+    overflow-x: clip;
   }
   /* Canela light → Cormorant un punto más pesada para igualar el gris del texto */
   .font-serif {
     font-weight: 400;
     letter-spacing: -0.01em;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Enlaces: nunca subrayados al pasar el mouse; el hover se marca con color y transición */
+  a {
+    text-decoration: none;
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+  a:hover {
+    text-decoration: none;
+  }
+  button {
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  /* Foco visible solo con teclado */
+  :focus-visible {
+    outline: 2px solid theme("colors.cocoa");
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: #f5dde2;
+    color: theme("colors.ink");
+  }
+}
+
+@layer components {
+  /* Enlace de texto con flecha que se desliza al pasar el mouse (sin subrayado) */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: theme("colors.ink");
+  }
+  .link-arrow:hover {
+    color: theme("colors.cocoa");
+  }
+  .link-arrow svg {
+    transition: transform 0.3s ease;
+  }
+  .link-arrow:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Revelado suave al hacer scroll: solo se oculta cuando JS está activo (clase en <html>) */
+  @media (prefers-reduced-motion: no-preference) {
+    .js-reveal .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .js-reveal .reveal {
+      transition:
+        opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.5s ease;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ticker {
+  0% { opacity: 0; transform: translateY(8px); }
+  3%, 30% { opacity: 1; transform: none; }
+  33%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes drawer {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -24,5 +157,29 @@
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.5s ease both;
+  }
+  .animate-slide-down {
+    animation: slide-down 0.3s ease both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ticker-item {
+    animation: none !important;
+  }
+  .ticker-item:first-child {
+    opacity: 1 !important;
   }
 }

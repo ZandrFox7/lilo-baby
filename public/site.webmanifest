@@ -1,0 +1,10 @@
+{
+  "name": "Lilo Baby · Accesorios personalizados para tu bebé",
+  "short_name": "Lilo Baby",
+  "lang": "es-PE",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f1eee9",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}
