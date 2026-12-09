@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, HeartHandshake, MessageCircle, Package, Ruler, Scissors, Sparkles, Truck } from "lucide-react";
+import { ArrowUpRight, HeartHandshake, MessageCircle, Package, Plus, Ruler, Scissors, Sparkles, Truck } from "lucide-react";
 import { STORE, waLink } from "@/config";
 import { BEST_SELLERS, CATEGORIES, COLOR_CHARTS, getProduct, IMG, productsIn, TRABAJOS, type Product } from "@/data";
 import { Arrows, btnDark, btnWhatsApp, LinkArrow, linkUnder, ProductCard, RefBadge, useCarousel } from "@/components/ui";
@@ -118,7 +118,7 @@ const Ventajas = () => {
 
 const MARQUEE = ["Hecho a mano", "Algodón Perú Pima", "Bordado con su nombre", "Envíos a todo el Perú", "Colecho, cuna y Montessori", "Catálogo 2026"];
 const Marquee = () => (
-  <section aria-label="Lo que nos hace especiales" className="bg-ink text-white py-4 md:py-5 overflow-hidden">
+  <section aria-label="Lo que nos hace especiales" className="relative bg-ink text-white py-4 md:py-5 overflow-hidden">
     <div className="flex w-max animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused]">
       {[0, 1].map((k) => (
         <ul key={k} aria-hidden={k === 1} className="flex shrink-0 items-center">
@@ -223,7 +223,7 @@ const Personaliza = () => {
           <Link key={f} to="/categoria/almohadas-personalizadas" className="group block reveal">
             <div className="relative aspect-square bg-white overflow-hidden flex items-center justify-center rounded-2xl ring-1 ring-black/[0.05] transition-shadow duration-500 group-hover:shadow-[0_18px_40px_-18px_rgba(53,51,49,0.4)]">
               <RefBadge src={img(f)} />
-              <img src={img(f)} alt={label} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-[1.06]" />
+              <img src={img(f)} alt={`Almohada personalizada ${label}`} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-[1.06]" />
             </div>
             <p className="mt-2.5 text-[13px] text-ink-soft transition-colors group-hover:text-cocoa">{label}</p>
           </Link>
@@ -316,8 +316,50 @@ const Trabajos = () => (
   </section>
 );
 
+/* Preguntas frecuentes: solo datos que ya están en la web. También van a Google como FAQPage */
+const FAQ: [string, string][] = [
+  ["¿Cómo hago mi pedido?", `Elige tu producto en la tienda y escríbenos por WhatsApp al ${STORE.whatsappDisplay}. Sin registros ni carritos: armamos tu pedido contigo, con colores, medidas y el nombre a bordar.`],
+  ["¿Hacen envíos a todo el Perú?", `Sí. ${STORE.shipping}. Cada pedido se empaca con cuidado en nuestro taller.`],
+  ["¿Puedo pedir una medida especial?", "Sí. Confeccionamos para colecho, cuna estándar, cama Montessori o la medida que necesites. En la guía de medidas te explicamos cómo medir la cuna o cama en 4 pasos."],
+  ["¿Qué tela usan?", "Algodón Perú Pima: color entero de 200 hilos (pastel y vivos), estampados básicos, estampados premium de 240 hilos y sábanas de 300 y 400 hilos."],
+  ["¿Pueden bordar el nombre de mi bebé?", "Sí. Nuestras almohadas personalizadas llevan su nombre bordado, en modelos banderín, blonda, soguita, vichy o muselina, de 53 × 40 cm."],
+  ["¿Dónde está su taller?", `Somos una tienda virtual con taller en ${STORE.workshop}, donde hacemos a mano cada pieza.`],
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
+const Preguntas = () => (
+  <section className="bg-[#fbf7f2] border-t border-black/[0.04]">
+    <div className="max-w-[860px] mx-auto px-5 md:px-10 py-20 md:py-28 text-center">
+      <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.25em] text-cocoa">
+        <span aria-hidden className="w-6 h-px bg-cocoa/50" />
+        Preguntas frecuentes
+        <span aria-hidden className="w-6 h-px bg-cocoa/50" />
+      </p>
+      <h2 className="font-serif font-light text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.04]">Todo lo que necesitas saber.</h2>
+      <div className="mt-10 text-left divide-y divide-black/[0.07] rounded-3xl bg-white ring-1 ring-black/[0.05] shadow-[0_24px_60px_-40px_rgba(141,94,63,0.5)] px-5 md:px-8">
+        {FAQ.map(([q, a], i) => (
+          <details key={q} className="faq group" open={i === 0}>
+            <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none font-serif text-[20px] md:text-[22px] leading-[1.25] transition-colors hover:text-cocoa">
+              {q}
+              <span aria-hidden className="shrink-0 w-9 h-9 rounded-full bg-sand text-cocoa flex items-center justify-center transition-all duration-300 group-open:rotate-45 group-open:bg-cocoa group-open:text-white">
+                <Plus size={16} />
+              </span>
+            </summary>
+            <p className="pb-6 -mt-1 pr-12 text-[15px] leading-[1.65] text-ink-soft">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
 const Home = () => {
-  useSeo({ path: "/" });
+  useSeo({ path: "/", jsonLd: faqLd });
   return (
     <>
       <Hero />
@@ -331,6 +373,7 @@ const Home = () => {
       <Colores />
       <Conjuntos />
       <Trabajos />
+      <Preguntas />
     </>
   );
 };

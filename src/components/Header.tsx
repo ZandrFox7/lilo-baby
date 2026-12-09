@@ -23,11 +23,11 @@ export const AnnouncementBar = () => {
           <a href={STORE.tiktok} target="_blank" rel="noopener" aria-label="TikTok" className="hover:text-white"><TikTokIcon size={14} /></a>
         </div>
         {/* mensajes rotando */}
-        <div className="relative h-full flex-1 max-w-[520px] text-center">
+        <div className="relative h-full flex-1 max-w-[520px] text-center overflow-hidden">
           {msgs.map((m, i) => (
             <p
               key={m}
-              className="ticker-item absolute inset-0 flex items-center justify-center truncate opacity-0 animate-[ticker_12s_infinite]"
+              className="ticker-item absolute inset-0 flex items-center justify-center truncate translate-y-full animate-[ticker_12s_infinite]"
               style={{ animationDelay: `${i * 4}s` }}
             >
               {m}
@@ -143,7 +143,7 @@ export const Header = () => {
             </button>
 
             <Link to="/" aria-label="Lilo Baby, inicio" className="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 shrink-0 hover:opacity-80">
-              <img src="/logo-lilo.png" alt="Lilo Baby & Kids" width={96} height={48} className={`w-auto transition-all duration-500 ${scrolled ? "h-10" : "h-11 lg:h-12"}`} />
+              <img src="/logo-lilo.png" alt="Lilo Baby & Kids" width={74} height={48} className={`w-auto transition-all duration-500 ${scrolled ? "h-10" : "h-11 lg:h-12"}`} />
             </Link>
 
             <nav aria-label="Principal" className="hidden lg:flex items-center gap-1">
@@ -176,8 +176,8 @@ export const Header = () => {
                 href={PEDIDO}
                 target="_blank"
                 rel="noopener"
-                aria-label="Pedir por WhatsApp"
-                className="group inline-flex items-center justify-center gap-2 h-11 w-11 lg:w-auto lg:px-5 lg:ml-2 rounded-full lg:bg-[#25D366] lg:text-white text-[#25D366] text-[14px] font-medium lg:shadow-[0_8px_20px_-10px_rgba(37,211,102,0.9)] hover:lg:bg-[#1ebe5b] hover:-translate-y-0.5"
+                aria-label="Pedir ahora por WhatsApp"
+                className="group inline-flex items-center justify-center gap-2 h-11 w-11 lg:w-auto lg:px-5 lg:ml-2 rounded-full lg:bg-wa lg:text-white text-[#25D366] text-[14px] font-medium lg:shadow-[0_8px_20px_-10px_rgba(21,128,61,0.8)] hover:lg:bg-wa-dark hover:-translate-y-0.5"
               >
                 <WhatsAppIcon size={20} className="lg:w-[17px] lg:h-[17px]" />
                 <span className="hidden lg:inline">Pedir ahora</span>
@@ -193,7 +193,7 @@ export const Header = () => {
           <button aria-label="Cerrar menú" className="absolute inset-0 bg-ink/40 backdrop-blur-sm animate-fade-in" onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 left-0 w-[min(88vw,400px)] bg-white shadow-2xl flex flex-col animate-[drawer_.35s_cubic-bezier(.2,.8,.2,1)_both]">
             <div className="h-16 flex items-center justify-between px-4 border-b border-black/[0.06]">
-              <img src="/logo-lilo.png" alt="Lilo Baby & Kids" className="h-10 w-auto" />
+              <img src="/logo-lilo.png" alt="Lilo Baby & Kids" width={62} height={40} className="h-10 w-auto" />
               <button onClick={() => setOpen(false)} aria-label="Cerrar menú" className="w-11 h-11 rounded-full flex items-center justify-center bg-black/[0.04] hover:bg-black/[0.08]">
                 <X size={20} strokeWidth={1.5} />
               </button>
@@ -231,7 +231,7 @@ export const Header = () => {
               </ul>
             </nav>
             <div className="p-4 border-t border-black/[0.06] pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <a href={PEDIDO} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 h-12 rounded-full bg-[#25D366] text-white text-[15px] font-medium hover:bg-[#1ebe5b]">
+              <a href={PEDIDO} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 h-12 rounded-full bg-wa text-white text-[15px] font-medium hover:bg-wa-dark">
                 <WhatsAppIcon size={18} /> Pedir por WhatsApp
               </a>
               <div className="mt-3 flex justify-center gap-2">

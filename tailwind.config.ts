@@ -16,6 +16,11 @@ export default {
         card: "#ebe6df",
         cocoa: "#8d5e3f",
         rosa: "#e3a6b0",
+        // Verde WhatsApp más profundo: el texto blanco se lee bien (contraste 5:1, AA)
+        wa: "#15803d",
+        "wa-dark": "#116b33",
+        // Café del logo un tono más oscuro para textos pequeños sobre fondos claros
+        "cocoa-deep": "#7a4f33",
       },
     },
   },

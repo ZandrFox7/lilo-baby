@@ -71,7 +71,7 @@ export const Footer = () => {
         {/* Bloque central: logo, frase, llamado a la acción y redes */}
         <div className="pt-16 md:pt-20 pb-12 md:pb-14 flex flex-col items-center text-center">
           <Link to="/" aria-label="Lilo Baby, inicio" className="hover:scale-105">
-            <img src="/logo-lilo.png" alt="Lilo Baby & Kids" loading="lazy" className="h-20 md:h-24 w-auto" />
+            <img src="/logo-lilo.png" alt="Lilo Baby & Kids" width={149} height={96} loading="lazy" className="h-20 md:h-24 w-auto" />
           </Link>
           <div className="mt-6 flex items-center gap-3 text-[#d98f9c]" aria-hidden>
             <span className="w-10 h-px bg-current" />
@@ -89,7 +89,7 @@ export const Footer = () => {
               href={PEDIDO}
               target="_blank"
               rel="noopener"
-              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-13 min-h-[52px] px-7 rounded-full bg-[#25D366] text-white text-[15px] font-medium shadow-[0_12px_28px_-12px_rgba(37,211,102,0.9)] hover:bg-[#1ebe5b] hover:-translate-y-0.5"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-13 min-h-[52px] px-7 rounded-full bg-wa text-white text-[15px] font-medium shadow-[0_12px_28px_-12px_rgba(21,128,61,0.8)] hover:bg-wa-dark hover:-translate-y-0.5"
             >
               <WhatsAppIcon size={19} className="transition-transform duration-300 group-hover:rotate-12" />
               Escríbenos al {STORE.whatsappDisplay}
@@ -136,7 +136,7 @@ export const Footer = () => {
         </ul>
 
         {/* Barra final simétrica: © | volver arriba | crédito */}
-        <div className="mt-10 py-6 border-t border-cocoa/15 grid gap-4 md:grid-cols-[1fr_auto_1fr] items-center text-center text-[13px] text-[#8a6a55]">
+        <div className="mt-10 py-6 border-t border-cocoa/15 grid gap-4 md:grid-cols-[1fr_auto_1fr] items-center text-center text-[13px] text-cocoa-deep">
           <p className="md:text-left">© {new Date().getFullYear()} Lilo Baby · Hecho a mano en Perú</p>
           <button
             onClick={() => scrollToTop(true)}

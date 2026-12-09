@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { AnnouncementBar, Header } from "@/components/Header";
 import { Footer, WhatsAppFloat } from "@/components/Footer";
 import { ScrollProgress, ScrollToTop } from "@/components/ui";
@@ -19,8 +19,9 @@ const Main = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
+/* Sin router propio: el navegador usa BrowserRouter (main.tsx) y el prerender usa StaticRouter (entry-server.tsx) */
 const App = () => (
-  <BrowserRouter>
+  <>
     <ScrollToTop />
     <AnnouncementBar />
     <Header />
@@ -37,7 +38,7 @@ const App = () => (
     </Main>
     <Footer />
     <WhatsAppFloat />
-  </BrowserRouter>
+  </>
 );
 
 export default App;

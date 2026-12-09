@@ -9,7 +9,7 @@ const btnBase =
   "inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-[14px] font-medium tracking-[0.01em] whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]";
 export const btnDark = `${btnBase} bg-ink text-white shadow-[0_6px_18px_-8px_rgba(53,51,49,0.6)] hover:bg-cocoa hover:shadow-[0_12px_24px_-10px_rgba(141,94,63,0.7)]`;
 export const btnLight = `${btnBase} bg-white text-ink ring-1 ring-black/10 hover:ring-ink/40 hover:shadow-[0_10px_24px_-12px_rgba(53,51,49,0.35)]`;
-export const btnWhatsApp = `${btnBase} bg-[#25D366] text-white shadow-[0_8px_20px_-10px_rgba(37,211,102,0.9)] hover:bg-[#1ebe5b] hover:shadow-[0_14px_28px_-12px_rgba(37,211,102,0.9)]`;
+export const btnWhatsApp = `${btnBase} bg-wa text-white shadow-[0_8px_20px_-10px_rgba(21,128,61,0.8)] hover:bg-wa-dark hover:shadow-[0_14px_28px_-12px_rgba(21,128,61,0.8)]`;
 export const btnGhost = `${btnBase} text-white ring-1 ring-white/35 hover:bg-white hover:text-ink hover:ring-white`;
 /** Enlace de texto sin subrayado: flecha que se desliza al pasar el mouse */
 export const linkUnder = "link-arrow";
@@ -137,11 +137,12 @@ export const SinFoto = ({ name }: { name?: string }) => (
 );
 
 /** Tarjeta de producto: lleva a su ficha */
-export const ProductCard = ({ p, className = "" }: { p: Product; className?: string }) => (
+/** priority: las primeras tarjetas visibles se cargan de inmediato (mejora el LCP) */
+export const ProductCard = ({ p, className = "", priority = false }: { p: Product; className?: string; priority?: boolean }) => (
   <Link to={`/producto/${p.slug}`} className={`group block ${className}`}>
     <div className="relative aspect-[4/5] bg-card overflow-hidden rounded-2xl ring-1 ring-black/[0.04] transition-all duration-500 group-hover:shadow-[0_18px_40px_-18px_rgba(53,51,49,0.45)]">
       {!p.images[0] && <SinFoto />}
-      {p.images[0] && <img src={p.images[0]} alt={p.name} loading="lazy" decoding="async" className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-[1.04] ${p.images[1] ? "group-hover:opacity-0" : ""}`} />}
+      {p.images[0] && <img src={p.images[0]} alt={p.name} {...(priority ? { fetchpriority: "high" } : { loading: "lazy" as const, decoding: "async" as const })} className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-[1.04] ${p.images[1] ? "group-hover:opacity-0" : ""}`} />}
       <RefBadge src={p.images[0]} className={`transition-opacity duration-500 ${p.images[1] ? "group-hover:opacity-0" : ""}`} />
       {p.images[1] && (
         <>
@@ -217,12 +218,18 @@ export const gridCols = (n: number) =>
 
 export const Breadcrumb =({ items }: { items: { label: string; to?: string }[] }) => (
   <nav aria-label="Ruta" className="text-[13px] leading-[1.6] text-ink-soft">
-    {items.map((it, i) => (
-      <span key={it.label}>
-        {i > 0 && <span className="mx-1.5">/</span>}
-        {it.to ? <Link to={it.to} className="hover:text-cocoa">{it.label}</Link> : <span className="text-ink" aria-current="page">{it.label}</span>}
-      </span>
-    ))}
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      {items.map((it, i) => (
+        <li key={it.label} className="inline-flex items-center gap-2">
+          {i > 0 && <span aria-hidden className="text-ink-soft/60">/</span>}
+          {it.to ? (
+            <Link to={it.to} className="rounded-full transition-colors hover:text-cocoa">{it.label}</Link>
+          ) : (
+            <span className="text-ink font-medium" aria-current="page">{it.label}</span>
+          )}
+        </li>
+      ))}
+    </ol>
   </nav>
 );
 

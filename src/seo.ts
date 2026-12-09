@@ -49,27 +49,54 @@ type Seo = {
   noindex?: boolean;
 };
 
+export type SeoHead = {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  type: string;
+  robots: string;
+  jsonLd?: object | object[];
+};
+
+/** Durante el prerender (sin navegador) aquí queda la cabecera de la página que se está generando */
+export const ssrSeo: { head: SeoHead | null; url: string } = { head: null, url: "/" };
+
+export const buildHead = ({ title, description, image, path, type = "website", jsonLd, noindex }: Seo, currentPath: string): SeoHead => ({
+  title: title ? `${title} · ${STORE.name}` : DEFAULT_TITLE,
+  description: (description || DEFAULT_DESC).slice(0, 300),
+  url: absUrl(path ?? currentPath),
+  image: absUrl(image || DEFAULT_IMAGE),
+  type,
+  robots: noindex ? "noindex, follow" : "index, follow, max-image-preview:large",
+  jsonLd,
+});
+
 /** Título, descripción, Open Graph, canónica y datos estructurados por página */
-export const useSeo = ({ title, description, image, path, type = "website", jsonLd, noindex }: Seo) => {
-  const ld = jsonLd ? JSON.stringify(jsonLd) : "";
+export const useSeo = (seo: Seo) => {
+  if (typeof document === "undefined") {
+    ssrSeo.head = buildHead(seo, ssrSeo.url);
+  }
+  const { title, description, image, path, type, noindex } = seo;
+  const ld = seo.jsonLd ? JSON.stringify(seo.jsonLd) : "";
   useEffect(() => {
-    const t = title ? `${title} · ${STORE.name}` : DEFAULT_TITLE;
-    const d = (description || DEFAULT_DESC).slice(0, 300);
-    const url = absUrl(path ?? window.location.pathname + window.location.search);
-    const img = absUrl(image || DEFAULT_IMAGE);
-    document.title = t;
-    setMeta("name", "description", d);
-    setMeta("name", "robots", noindex ? "noindex, follow" : "index, follow, max-image-preview:large");
-    setMeta("property", "og:title", t);
-    setMeta("property", "og:description", d);
-    setMeta("property", "og:url", url);
-    setMeta("property", "og:image", img);
-    setMeta("property", "og:type", type);
-    setMeta("name", "twitter:title", t);
-    setMeta("name", "twitter:description", d);
-    setMeta("name", "twitter:image", img);
-    setCanonical(url);
-    setJsonLd(ld ? JSON.parse(ld) : undefined);
+    const h = buildHead(
+      { title, description, image, path, type, noindex, jsonLd: ld ? JSON.parse(ld) : undefined },
+      window.location.pathname + window.location.search,
+    );
+    document.title = h.title;
+    setMeta("name", "description", h.description);
+    setMeta("name", "robots", h.robots);
+    setMeta("property", "og:title", h.title);
+    setMeta("property", "og:description", h.description);
+    setMeta("property", "og:url", h.url);
+    setMeta("property", "og:image", h.image);
+    setMeta("property", "og:type", h.type);
+    setMeta("name", "twitter:title", h.title);
+    setMeta("name", "twitter:description", h.description);
+    setMeta("name", "twitter:image", h.image);
+    setCanonical(h.url);
+    setJsonLd(h.jsonLd);
   }, [title, description, image, path, type, ld, noindex]);
 };
 

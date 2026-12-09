@@ -54,7 +54,7 @@ const Guide = () => {
             Ver protectores de cuna
           </Link>
         </div>
-        <img src={IMG.guia} alt="Guía de medidas para protectores de cama del catálogo Lilo Baby" className="w-full rounded-3xl ring-1 ring-black/[0.05]" />
+        <img src={IMG.guia} alt="Guía de medidas para protectores de cama del catálogo Lilo Baby" width={1100} height={975} decoding="async" className="w-full rounded-3xl ring-1 ring-black/[0.05]" />
       </div>
     </div>
   );

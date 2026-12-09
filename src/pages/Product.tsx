@@ -209,7 +209,7 @@ const ProductView = ({ p }: { p: P }) => {
               href={waOrder(lines)}
               target="_blank"
               rel="noopener"
-              className="flex-1 h-12 px-4 rounded-full inline-flex items-center justify-center gap-2 bg-[#25D366] text-white text-[15px] font-medium shadow-[0_8px_20px_-10px_rgba(37,211,102,0.9)] hover:bg-[#1ebe5b] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-12px_rgba(37,211,102,0.9)] whitespace-nowrap"
+              className="flex-1 h-12 px-4 rounded-full inline-flex items-center justify-center gap-2 bg-wa text-white text-[15px] font-medium shadow-[0_8px_20px_-10px_rgba(21,128,61,0.8)] hover:bg-wa-dark hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-12px_rgba(21,128,61,0.8)] whitespace-nowrap"
             >
               <WhatsAppIcon size={20} />
               Pedir por WhatsApp · {soles(total)}
@@ -302,7 +302,7 @@ const ProductView = ({ p }: { p: P }) => {
           href={waOrder(lines)}
           target="_blank"
           rel="noopener"
-          className="h-12 px-5 rounded-full inline-flex items-center justify-center gap-2 bg-[#25D366] text-white text-[15px] font-medium active:scale-[0.98] hover:bg-[#1ebe5b]"
+          className="h-12 px-5 rounded-full inline-flex items-center justify-center gap-2 bg-wa text-white text-[15px] font-medium active:scale-[0.98] hover:bg-wa-dark"
         >
           <WhatsAppIcon size={18} />
           Pedir

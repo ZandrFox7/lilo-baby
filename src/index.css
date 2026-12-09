@@ -109,10 +109,11 @@
   }
 }
 
+/* Mensajes de la barra superior: se deslizan (sin desvanecerse, así el texto siempre se lee nítido) */
 @keyframes ticker {
-  0% { opacity: 0; transform: translateY(8px); }
-  3%, 30% { opacity: 1; transform: none; }
-  33%, 100% { opacity: 0; transform: translateY(-8px); }
+  0% { transform: translateY(100%); }
+  3%, 30% { transform: none; }
+  33%, 100% { transform: translateY(-100%); }
 }
 
 @keyframes drawer {
@@ -187,7 +188,7 @@
     animation: none !important;
   }
   .ticker-item:first-child {
-    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -212,4 +213,9 @@
   html {
     zoom: 0.6667;
   }
+}
+
+/* Preguntas frecuentes: sin el triángulo del navegador */
+.faq summary::-webkit-details-marker {
+  display: none;
 }
